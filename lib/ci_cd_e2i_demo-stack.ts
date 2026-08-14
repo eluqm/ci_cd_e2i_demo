@@ -16,7 +16,9 @@ export class CiCdE2IDemoStack extends cdk.Stack {
     new CodePipeline(this, 'MyCodePipeline', {
       pipelineName: 'testMyCodePipeline',
       synth: new ShellStep('Synth', {
-        input: CodePipelineSource.gitHub('eluqm/ci_cd_e2i_demo', 'main'),
+        input: CodePipelineSource.gitHub('eluqm/ci_cd_e2i_demo', 'main', {
+          authentication: cdk.SecretValue.secretsManager('github-token2'),
+        }),
         commands: ['npm ci', 
                   'npm run build', 
                   'npx cdk synth']
